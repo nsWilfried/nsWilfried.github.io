@@ -29,8 +29,9 @@ export default {
     @import "../assets/scss/variables";
     /* Fill button styling */
 .fill {
-  font-size: 20px;
-  font-weight: 200;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: "DM Sans", sans-serif;
   letter-spacing: 1px;
   padding: 13px 50px 13px;
   outline: 0;
@@ -53,7 +54,7 @@ export default {
   top: 7px;
   left: 7px;
   transition: 0.2s;
-  font-family: 'Fira code';
+  font-family: "DM Sans", sans-serif;
 }
 
 .fill:hover::after {

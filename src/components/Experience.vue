@@ -1,24 +1,21 @@
 <template>
     <div id="experience" class="section">
         <div class="section__inner experience">
-            <h1 class="section__title experience__title">03.<span> Expérience</span></h1>
+            <h1 class="section__title experience__title">03.<span> {{ $t('Expérience', 'Experience') }}</span></h1>
 
             <div class="divide-y divide-gray-100">
                 <div v-for="(item, index) in experiences" :key="index" class="job">
                     <div class="job__meta">
-                        <span class="job__role">{{ item.job }}</span>
-                        <span class="job__date secondary-font">{{ item.date }}</span>
-                        <span v-if="item.place" class="job__place secondary-font">{{ item.place }}</span>
+                        <span class="job__role">{{ $t(item.job) }}</span>
+                        <span class="job__date secondary-font">{{ $t(item.date) }}</span>
+                        <span v-if="item.place" class="job__place secondary-font">{{ $t(item.place) }}</span>
                     </div>
                     <div class="job__body">
-                        <a v-if="item.link" :href="item.link" target="_blank" rel="noopener" class="job__company">@{{ item.company }}</a>
-                        <span v-else class="job__company job__company--plain">@{{ item.company }}</span>
+                        <span class="job__company">@{{ item.company }}</span>
                         <ul class="secondary-font">
-                            <li v-for="(element, i) in item.achievements" :key="i">{{ element }}</li>
+                            <li v-for="(element, i) in item.achievements" :key="i">{{ $t(element) }}</li>
                         </ul>
-                        <div v-if="item.stack" class="job__stack">
-                            <span v-for="t in item.stack" :key="t" class="secondary-font">#{{ t }}</span>
-                        </div>
+                        <p v-if="item.stack" class="job__stack secondary-font">{{ item.stack.join(" · ") }}</p>
                     </div>
                 </div>
             </div>
@@ -31,62 +28,57 @@ export default {
         return {
             experiences: [
                 {
-                    job: "Stagiaire en soutien informatique",
+                    job: { fr: "Stagiaire en soutien informatique", en: "IT Support Intern" },
                     company: "Groupe Maskatel",
-                    date: "Été 2026 · 3 mois",
-                    link: "",
+                    date: { fr: "Été 2026 · 3 mois", en: "Summer 2026 · 3 months" },
                     achievements: [
-                        "Soutien informatique et dépannage des problèmes techniques rencontrés par les utilisateurs.",
-                        "Diagnostic des incidents, recherche de leurs causes et participation à leur résolution.",
-                        "Communication des constats et suivi des demandes de soutien.",
+                        { fr: "Soutien informatique et dépannage des problèmes techniques rencontrés par les utilisateurs.", en: "Provided IT support and troubleshot users' technical issues." },
+                        { fr: "Diagnostic des incidents, recherche de leurs causes et participation à leur résolution.", en: "Diagnosed incidents, found their root causes and helped resolve them." },
+                        { fr: "Communication des constats et suivi des demandes de soutien.", en: "Reported findings and followed up on support requests." },
                     ],
                 },
                 {
-                    job: "Développeur Full Stack",
+                    job: { fr: "Développeur Full Stack", en: "Full Stack Developer" },
                     company: "Kwiko",
-                    date: "2025 – début 2026",
-                    place: "Granby, QC · télétravail",
-                    link: "",
+                    date: { fr: "2025 – début 2026", en: "2025 – early 2026" },
+                    place: { fr: "Granby, QC · télétravail", en: "Granby, QC · remote" },
                     achievements: [
-                        "Fonctionnalités full stack pour une application web de gestion de pharmacie qui réduit les tâches manuelles au quotidien.",
-                        "Back-end en .NET (C#) et interface en React, de la conception à la mise en production.",
-                        "Conception d'API REST et interface optimisée pour gérer plusieurs pharmacies et succursales.",
-                        "Soutien informatique en parallèle : diagnostic, résolution et suivi des demandes.",
+                        { fr: "Fonctionnalités full stack pour une application web de gestion de pharmacie qui réduit les tâches manuelles au quotidien.", en: "Built full stack features for a pharmacy management web app that cuts daily manual work." },
+                        { fr: "Back-end en .NET (C#) et interface en React, de la conception à la mise en production.", en: ".NET (C#) back end and React front end, from design to production." },
+                        { fr: "Conception d'API REST et interface optimisée pour gérer plusieurs pharmacies et succursales.", en: "Designed REST APIs and a UI optimized for managing multiple pharmacies and branches." },
+                        { fr: "Soutien informatique en parallèle : diagnostic, résolution et suivi des demandes.", en: "Also handled IT support: diagnosis, resolution and follow-up on requests." },
                     ],
-                    stack: ["CSharp", ".NET", "React", "REST"],
+                    stack: ["C#", ".NET", "React", "REST"],
                 },
                 {
-                    job: "Développeur Full Stack",
+                    job: { fr: "Développeur Full Stack", en: "Full Stack Developer" },
                     company: "Hubelia",
-                    date: "Juin 2023 – mars 2025",
-                    place: "Montréal · télétravail",
-                    link: "",
+                    date: { fr: "Juin 2023 – mars 2025", en: "June 2023 – March 2025" },
+                    place: { fr: "Montréal · télétravail", en: "Montréal · remote" },
                     achievements: [
-                        "Applications web à fort achalandage avec Vue (Nuxt 3), React (Next.js) et Node.js.",
-                        "Fiabilité renforcée par des tests automatisés (Playwright, Testing Library).",
-                        "Pipelines CI/CD (GitHub Actions) et environnements Docker et Kubernetes.",
-                        "Maintien de systèmes de commerce électronique et intégration d'outils et services.",
+                        { fr: "Applications web à fort achalandage avec Vue (Nuxt 3), React (Next.js) et Node.js.", en: "Built high-traffic web apps with Vue (Nuxt 3), React (Next.js) and Node.js." },
+                        { fr: "Fiabilité renforcée par des tests automatisés (Playwright, Testing Library).", en: "Improved reliability with automated tests (Playwright, Testing Library)." },
+                        { fr: "Pipelines CI/CD (GitHub Actions) et environnements Docker et Kubernetes.", en: "Set up CI/CD pipelines (GitHub Actions) and managed Docker and Kubernetes environments." },
+                        { fr: "Maintien de systèmes de commerce électronique et intégration d'outils et services.", en: "Maintained e-commerce systems and integrated third-party tools and services." },
                     ],
-                    stack: ["Nuxt3", "NextJs", "NodeJs", "Playwright", "Kubernetes"],
+                    stack: ["Nuxt 3", "Next.js", "Node.js", "Playwright", "Kubernetes"],
                 },
                 {
-                    job: "Développeur Front-End freelance",
+                    job: { fr: "Développeur Front-End pigiste", en: "Freelance Front-End Developer" },
                     company: "ESMC",
-                    date: "2022",
-                    link: "https://esmcgie.com/",
+                    date: { fr: "2022", en: "2022" },
                     achievements: [
-                        "Interfaces de back-office en Angular et Material UI, consommant une API Spring Boot.",
-                        "Système de gestion des utilisateurs et de leurs droits dans le tableau de bord.",
+                        { fr: "Interfaces de back-office en Angular et Material UI, consommant une API Spring Boot.", en: "Built Angular and Material UI back-office interfaces on a Spring Boot API." },
+                        { fr: "Système de gestion des utilisateurs et de leurs droits dans le tableau de bord.", en: "Built a user and permissions management system for the dashboard." },
                     ],
                 },
                 {
-                    job: "Développeur Full Stack freelance",
+                    job: { fr: "Développeur Full Stack pigiste", en: "Freelance Full Stack Developer" },
                     company: "Collège Père Augustin Planque",
-                    date: "Octobre 2019 – août 2021",
-                    link: "",
+                    date: { fr: "Octobre 2019 – août 2021", en: "October 2019 – August 2021" },
                     achievements: [
-                        "Conception et refonte du site du collège (Vue, Sanity), optimisation SEO et maintenance.",
-                        "Mise en place de Moodle pour les cours en ligne, notamment pendant la crise de la COVID-19.",
+                        { fr: "Conception et refonte du site du collège (Vue, Sanity), optimisation SEO et maintenance.", en: "Designed and rebuilt the school website (Vue, Sanity), SEO and maintenance." },
+                        { fr: "Mise en place de Moodle pour les cours en ligne, notamment pendant la crise de la COVID-19.", en: "Set up Moodle for online classes, especially during COVID-19." },
                     ],
                 },
             ],
@@ -111,37 +103,32 @@ export default {
 
     &__role {
         font-weight: 600;
+        font-size: 17px;
         color: #374151;
     }
 
     &__date {
-        font-size: 14px;
+        font-size: 15px;
         color: #6b7280;
     }
 
     &__place {
-        font-size: 13px;
+        font-size: 14px;
         color: #9ca3af;
     }
 
     &__company {
         display: inline-block;
-        font-size: 24px;
-        font-weight: 500;
+        font-size: 26px;
+        font-weight: 600;
         color: $primary-color;
-        text-decoration: underline;
-        text-underline-offset: 5px;
         margin-bottom: 14px;
-
-        &--plain {
-            text-decoration: none;
-        }
     }
 
     ul {
         color: #5D6D7E;
         line-height: 1.7;
-        font-size: 15px;
+        font-size: 16px;
         display: grid;
         gap: 6px;
 
@@ -159,18 +146,9 @@ export default {
     }
 
     &__stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
-
-        span {
-            font-size: 12px;
-            background: #eef0f2;
-            color: #4b5563;
-            padding: 3px 10px;
-            border-radius: 999px;
-        }
+        margin-top: 14px;
+        font-size: 14px;
+        color: #8a94a0;
     }
 }
 

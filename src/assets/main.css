@@ -1,19 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;600&family=Montez&family=Space+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Montez&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-  ::selection {
-    color: white;
-    background: #EC7063;
-  }
 
-  .primary-font {
-    font-family: "Space Mono", "Roboto", "Arial", sans-serif;
-  }
-  .secondary-font {
-    font-family: "Fira Code", "Roboto", "Arial", sans-serif;
-  }
-  .special-font {
-    font-family: "Montez", "Roboto", "Arial", sans-serif;
-  }
- 
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: white;
+  background: #EC7063;
+}
+
+/* Titres */
+.primary-font {
+  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+}
+/* Texte courant */
+.secondary-font {
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+/* Logo */
+.special-font {
+  font-family: "Montez", cursive;
+}
+.mono-font {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}

@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from "./router/index"
+import i18n from './i18n'
 import './assets/main.css'
 import Particles from "vue3-particles";
 import { library } from '@fortawesome/fontawesome-svg-core'
@@ -12,6 +13,7 @@ library.add(faPlay, faArrowUpRightFromSquare, faGithub, faLinkedinIn, faCodepen)
 
 const app = createApp(App)
 app.use(router)
+app.use(i18n)
 app.component('font-awesome-icon', FontAwesomeIcon)
 app.use(Particles)
 app.mount('#app')

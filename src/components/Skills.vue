@@ -4,11 +4,11 @@
             <div class="swiper__content">
                 <div class="swiper__title flex w-full items-center">
                     <span class="text-red-400 secondary-font">0{{ i + 1 }}.</span>
-                    <span class="pl-2 primary-font font-bold">{{ card.title }}</span>
+                    <span class="pl-2 primary-font font-bold">{{ $t(card.title) }}</span>
                 </div>
 
                 <div v-for="group in card.groups" :key="group.name" class="secondary-font">
-                    <span class="swiper__label">{{ group.name }}</span>
+                    <span class="swiper__label">{{ $t(group.name) }}</span>
                     <div class="flex flex-wrap gap-3 pt-2">
                         <div v-for="item in group.items" :key="item.name" class="skill">
                             <img :src="icon(item.icon)" :alt="item.name" width="36" height="36" loading="lazy" />
@@ -19,7 +19,6 @@
             </div>
         </swiper-slide>
     </swiper>
-    <p class="swiper__hint secondary-font">← glissez les cartes →</p>
 </template>
 <script>
 import { Swiper, SwiperSlide } from "swiper/vue";
@@ -42,15 +41,15 @@ export default {
             modules: [EffectCards],
             cards: [
                 {
-                    title: "Front-End & Mobile",
+                    title: { fr: "Front-End & Mobile", en: "Front-End & Mobile" },
                     groups: [
-                        { name: "Langages", items: [
+                        { name: { fr: "Langages", en: "Languages" }, items: [
                             { name: "TypeScript", icon: "typescript/typescript-original.svg" },
                             { name: "JavaScript", icon: "javascript/javascript-original.svg" },
                             { name: "HTML5", icon: "html5/html5-original.svg" },
                             { name: "CSS3", icon: "css3/css3-original.svg" },
                         ] },
-                        { name: "Frameworks", items: [
+                        { name: { fr: "Frameworks", en: "Frameworks" }, items: [
                             { name: "React / Next.js", icon: "react/react-original.svg" },
                             { name: "Vue / Nuxt", icon: "vuejs/vuejs-original.svg" },
                             { name: "Expo / React Native", icon: "https://cdn.simpleicons.org/expo/1f2937" },
@@ -60,16 +59,16 @@ export default {
                     ],
                 },
                 {
-                    title: "Back-End & Données",
+                    title: { fr: "Back-End & Données", en: "Back-End & Data" },
                     groups: [
-                        { name: "Langages & frameworks", items: [
+                        { name: { fr: "Langages & frameworks", en: "Languages & frameworks" }, items: [
                             { name: "Node.js / Express", icon: "nodejs/nodejs-original.svg" },
                             { name: "C# / .NET", icon: "csharp/csharp-original.svg" },
                             { name: "AdonisJS", icon: "adonisjs/adonisjs-original.svg" },
                             { name: "Python", icon: "python/python-original.svg" },
                             { name: "Java", icon: "java/java-original.svg" },
                         ] },
-                        { name: "Bases de données & API", items: [
+                        { name: { fr: "Bases de données & API", en: "Databases & APIs" }, items: [
                             { name: "PostgreSQL", icon: "postgresql/postgresql-original.svg" },
                             { name: "MySQL", icon: "mysql/mysql-original.svg" },
                             { name: "Supabase", icon: "supabase/supabase-original.svg" },
@@ -78,16 +77,16 @@ export default {
                     ],
                 },
                 {
-                    title: "DevOps & IA",
+                    title: { fr: "DevOps & IA", en: "DevOps & AI" },
                     groups: [
-                        { name: "Outils & déploiement", items: [
+                        { name: { fr: "Outils & déploiement", en: "Tooling & deployment" }, items: [
                             { name: "Git", icon: "git/git-original.svg" },
                             { name: "Docker", icon: "docker/docker-original.svg" },
                             { name: "Kubernetes", icon: "kubernetes/kubernetes-original.svg" },
                             { name: "GitHub Actions", icon: "githubactions/githubactions-original.svg" },
                             { name: "Vercel", icon: "vercel/vercel-original.svg" },
                         ] },
-                        { name: "IA & tests", items: [
+                        { name: { fr: "IA & tests", en: "AI & testing" }, items: [
                             { name: "Claude Code", icon: "https://cdn.simpleicons.org/claude" },
                             { name: "Playwright", icon: "playwright/playwright-original.svg" },
                             { name: "Testing Library", icon: "https://cdn.simpleicons.org/testinglibrary" },
@@ -121,12 +120,6 @@ export default {
         opacity: .75;
     }
 
-    &__hint {
-        text-align: center;
-        font-size: 12px;
-        color: #aab2bd;
-        margin-top: 18px;
-    }
 }
 
 .skills {

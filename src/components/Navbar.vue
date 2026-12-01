@@ -8,13 +8,17 @@
                 <ul class="navbar__links">
                     <li v-for="(item, index) in navLinks" :key="index">
                         <a :href="item.link" class="secondary-font">
-                            <span class="text-red-400">0{{ index + 1 }}</span>.{{ item.name }}
+                            <span class="text-red-400">0{{ index + 1 }}</span>.{{ $t(item.name) }}
                         </a>
                     </li>
                 </ul>
 
+                <button class="lang-toggle" @click="$toggleLang()" :aria-label="$t('Switch to English', 'Passer en français')">
+                    <span :class="{ on: $i18n.lang === 'fr' }">FR</span>/<span :class="{ on: $i18n.lang === 'en' }">EN</span>
+                </button>
+
                 <div class="navbar__resume">
-                    <Button :blank="true" text="Mon CV" class="uppercase" :link="cv" />
+                    <Button :blank="true" :text="$t('Mon CV', 'Résumé')" class="uppercase" :link="cv" />
                 </div>
             </div>
         </nav>
@@ -22,6 +26,9 @@
         <!-- navbar mobile -->
         <nav class="navbar__mobile">
             <div class="navbar__logo"><Logo /></div>
+            <button class="lang-toggle ml-auto mr-6" @click="$toggleLang()" :aria-label="$t('Switch to English', 'Passer en français')">
+                <span :class="{ on: $i18n.lang === 'fr' }">FR</span>/<span :class="{ on: $i18n.lang === 'en' }">EN</span>
+            </button>
             <button class="burger" :class="{ open }" @click="open = !open" aria-label="Menu" :aria-expanded="open">
                 <span></span><span></span><span></span>
             </button>
@@ -29,9 +36,9 @@
         <transition name="fade">
             <div v-if="open" class="mobile-menu" @click="open = false">
                 <a v-for="(link, index) in navLinks" :key="index" :href="link.link">
-                    <span class="text-red-400">0{{ index + 1 }}.</span> {{ link.name }}
+                    <span class="text-red-400">0{{ index + 1 }}.</span> {{ $t(link.name) }}
                 </a>
-                <Button text="Mon CV" :blank="true" class="uppercase" :link="cv" />
+                <Button :text="$t('Mon CV', 'Résumé')" :blank="true" class="uppercase" :link="cv" />
             </div>
         </transition>
     </div>
@@ -48,12 +55,12 @@ export default {
             scrolled: false,
             cv: "/Wilfried_Nsoukpoe_CV.pdf",
             navLinks: [
-                { name: "About", link: "#about" },
-                { name: "Yasori", link: "#yasori" },
-                { name: "Expérience", link: "#experience" },
-                { name: "Projets", link: "#projects" },
-                { name: "Education", link: "#education" },
-                { name: "Contact", link: "#contact" },
+                { name: { fr: "À propos", en: "About" }, link: "#about" },
+                { name: { fr: "Yasori", en: "Yasori" }, link: "#yasori" },
+                { name: { fr: "Expérience", en: "Experience" }, link: "#experience" },
+                { name: { fr: "Projets", en: "Projects" }, link: "#projects" },
+                { name: { fr: "Formation", en: "Education" }, link: "#education" },
+                { name: { fr: "Contact", en: "Contact" }, link: "#contact" },
             ],
         }
     },
@@ -123,6 +130,28 @@ export default {
     }
 }
 
+.lang-toggle {
+    font-family: $secondary-font;
+    font-size: 14px;
+    color: #9ca3af;
+    letter-spacing: .04em;
+    cursor: pointer;
+
+    span {
+        padding: 0 3px;
+        transition: color .2s;
+    }
+
+    .on {
+        color: #2C3E50;
+        font-weight: 700;
+    }
+
+    &:hover span:not(.on) {
+        color: $primary-color;
+    }
+}
+
 .burger {
     width: 32px;
     height: 24px;
@@ -182,7 +211,6 @@ export default {
     .navbar__mobile {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         width: 90%;
         margin: 0 auto;
         height: 64px;

@@ -11,32 +11,34 @@
                 <div class="grid items-center gap-12 lg:grid-cols-12">
                     <!-- personnal information -->
                     <div class="lg:col-span-7">
-                        <p class="header__animation header__status secondary-font">
-                            <span class="header__dot"></span> Ouvert aux nouvelles opportunités
+                        <p class="header__animation header__hello secondary-font">
+                            {{ $t('Salut 👋, je suis', "Hi 👋, I'm") }}
                         </p>
-                        <h1 class="header__animation text-2xl md:text-3xl text-red-400 uppercase pb-3 secondary-font">
-                            Hi_ 👋, je suis
-                        </h1>
 
                         <!-- name and position -->
-                        <h1 class="header__title header__animation">Wilfried N'SOUKPOE</h1>
+                        <h1 class="header__title header__animation">Wilfried N'Soukpoe</h1>
                         <h2 class="header__subtitle header__animation">
-                            Développeur Full Stack<span class="text-red-400">.</span>
+                            {{ $t('Développeur Full Stack', 'Full Stack Developer') }}<span class="text-red-400">.</span>
                             <br />
-                            <span class="header__founder">Fondateur de <a href="https://yasori.llc" target="_blank" rel="noopener">Yasori</a></span><span style="color:#2C3E50">( )</span>
+                            <span class="header__founder">{{ $t('Fondateur de', 'Founder of') }} <a href="https://yasori.llc" target="_blank" rel="noopener">Yasori</a></span><span style="color:#2C3E50">( )</span>
                         </h2>
 
                         <!-- description of myself -->
-                        <p class="header__animation header__lede secondary-font">
+                        <p class="header__animation header__lede secondary-font" v-if="$i18n.lang === 'fr'">
                             Je conçois et je livre des applications web et mobiles, de la base de données jusqu'à
                             l'App Store. Avec mon studio <a href="https://yasori.llc" target="_blank" rel="noopener" class="text-red-400 underline">Yasori</a>,
                             je construis des apps grand public et des produits SaaS propulsés par l'IA.
                         </p>
+                        <p class="header__animation header__lede secondary-font" v-else>
+                            I design and ship web and mobile apps, from the database all the way to the App Store.
+                            With my studio <a href="https://yasori.llc" target="_blank" rel="noopener" class="text-red-400 underline">Yasori</a>,
+                            I build consumer apps and AI-powered SaaS products.
+                        </p>
 
                         <!-- buttons -->
                         <div class="header__animation flex flex-wrap gap-10 items-center">
-                            <Button class="uppercase" :blank="false" text="Mes produits" link="#yasori" />
-                            <a href="#contact" class="header__link secondary-font">Me contacter →</a>
+                            <Button class="uppercase" :blank="false" :text="$t('Mes produits', 'My products')" link="#yasori" />
+                            <a href="#contact" class="header__link secondary-font">{{ $t('Me contacter', 'Get in touch') }} →</a>
                         </div>
                     </div>
 
@@ -108,25 +110,11 @@ export default {
         z-index: 1;
     }
 
-    &__status {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 13px;
-        color: #5D6D7E;
-        border: 1px solid #e5e7eb;
-        background: rgba(255, 255, 255, .85);
-        padding: 6px 14px;
-        border-radius: 999px;
-        margin-bottom: 24px;
-    }
-
-    &__dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #34d399;
-        animation: pulse 2.2s infinite;
+    &__hello {
+        color: #EC7063;
+        font-size: clamp(18px, 2.2vw, 24px);
+        font-weight: 500;
+        padding-bottom: 12px;
     }
 
     &__title {
@@ -180,7 +168,7 @@ export default {
     background: #2C3E50;
     color: white;
     border-radius: 10px;
-    font-family: 'Fira Code', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
     line-height: 1.9;
     transform: skew(6deg, -5deg);
@@ -243,11 +231,6 @@ export default {
         width: clamp(60px, 13vw, 88px);
         height: auto;
     }
-}
-
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); }
-    70%, 100% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
 }
 
 @media (max-width: 800px) {

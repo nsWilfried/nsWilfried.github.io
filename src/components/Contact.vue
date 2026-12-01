@@ -4,29 +4,29 @@
         <div class="section__inner">
             <div class="flex flex-col text-center w-full mb-12">
                 <h1 class="contact__title text-2xl sm:text-3xl font-bold primary-font mb-4 text-gray-900">
-                    <span class="text-red-400">06.</span> Me contacter
+                    <span class="text-red-400">06.</span> {{ $t('Me contacter', 'Get in touch') }}
                 </h1>
                 <p class="contact__description lg:w-2/3 mx-auto leading-relaxed secondary-font text-gray-600">
-                    Un poste, un projet, une idée d'app ou juste envie d'échanger ? Écrivez-moi, je réponds à tous les messages.
+                    {{ $t("Un poste, un projet, une idée d'app ou juste envie d'échanger ? Écrivez-moi, je réponds à tous les messages.", 'A role, a project, an app idea or just want to talk? Write to me, I answer every message.') }}
                 </p>
             </div>
 
             <form class="contact__content lg:w-2/3 mx-auto" name="contact" method="POST" data-netlify="true"
                 netlify-honeypot="bot-field" @submit.prevent="send">
                 <input type="hidden" name="form-name" value="contact" />
-                <p class="hidden"><label>Ne pas remplir : <input name="bot-field" v-model="values['bot-field']" /></label></p>
+                <p class="hidden"><label>Leave empty: <input name="bot-field" v-model="values['bot-field']" /></label></p>
 
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="name" class="contact__label">Nom</label>
+                        <label for="name" class="contact__label">{{ $t('Nom', 'Name') }}</label>
                         <input type="text" id="name" name="name" v-model.trim="values.name" required class="contact__input" />
                     </div>
                     <div>
-                        <label for="email" class="contact__label">Courriel</label>
+                        <label for="email" class="contact__label">{{ $t('Courriel', 'Email') }}</label>
                         <input type="email" id="email" name="email" v-model.trim="values.email" required class="contact__input" />
                     </div>
                     <div class="sm:col-span-2">
-                        <label for="subject" class="contact__label">Sujet</label>
+                        <label for="subject" class="contact__label">{{ $t('Sujet', 'Subject') }}</label>
                         <input type="text" id="subject" name="subject" v-model.trim="values.subject" required class="contact__input" />
                     </div>
                     <div class="sm:col-span-2">
@@ -37,11 +37,11 @@
 
                 <div class="pt-10 flex flex-col items-center gap-4">
                     <button type="submit" class="fill uppercase" :disabled="status === 'sending'">
-                        {{ status === 'sending' ? 'Envoi…' : 'Envoyer' }}
+                        {{ status === 'sending' ? $t('Envoi…', 'Sending…') : $t('Envoyer', 'Send') }}
                     </button>
-                    <p v-if="status === 'sent'" class="secondary-font text-green-600 text-sm">Merci ! Votre message est bien parti, je vous réponds vite.</p>
+                    <p v-if="status === 'sent'" class="secondary-font text-green-600 text-sm">{{ $t('Merci ! Votre message est bien parti, je vous réponds vite.', "Thanks! Your message is on its way, I'll get back to you soon.") }}</p>
                     <p v-if="status === 'error'" class="secondary-font text-red-500 text-sm">
-                        L'envoi n'a pas fonctionné. Écrivez-moi directement à
+                        {{ $t("L'envoi n'a pas fonctionné. Écrivez-moi directement à", "That didn't go through. Email me directly at") }}
                         <a class="underline" href="mailto:wacnsoukpoe@gmail.com">wacnsoukpoe@gmail.com</a>.
                     </p>
                 </div>
@@ -51,7 +51,7 @@
                 <a href="mailto:wacnsoukpoe@gmail.com" class="text-red-400 text-lg">wacnsoukpoe@gmail.com</a>
                 <p>Granby, Québec, Canada</p>
                 <span class="inline-flex"><SocialLinks /></span>
-                <p class="contact__credit">Designed &amp; built by Wilfried · {{ year }}</p>
+                <p class="contact__credit">{{ $t('Conçu et développé par Wilfried', 'Designed and built by Wilfried') }} · {{ year }}</p>
             </div>
         </div>
     </div>
