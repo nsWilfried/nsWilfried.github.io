@@ -1,23 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" href="/logog.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- 
+  <!--
 
- ▄▄▄·  ▐ ▄        ▐ ▄  ▄· ▄▌• ▌ ▄ ·. 
+ ▄▄▄·  ▐ ▄        ▐ ▄  ▄· ▄▌• ▌ ▄ ·.
 ▐█ ▀█ •█▌▐█▪     •█▌▐█▐█▪██▌·██ ▐███▪
 ▄█▀▀█ ▐█▐▐▌ ▄█▀▄ ▐█▐▐▌▐█▌▐█▪▐█ ▌▐▌▐█·
 ▐█ ▪▐▌██▐█▌▐█▌.▐▌██▐█▌ ▐█▀·.██ ██▌▐█▌
- ▀  ▀ ▀▀ █▪ ▀█▄▀▪▀▀ █▪  ▀ • ▀▀  █▪▀▀▀                                                             
-                                                                            
+ ▀  ▀ ▀▀ █▪ ▀█▄▀▪▀▀ █▪  ▀ • ▀▀  █▪▀▀▀
+
      -->
-  <title>Wilfried Portfolio</title>
+  <title>Wilfried N'Soukpoe · Développeur Full Stack & fondateur de Yasori</title>
+  <meta name="description" content="Wilfried N'Soukpoe, développeur full stack à Granby (Québec) et fondateur de Yasori, un studio qui crée des apps et des produits SaaS : Mot, Noteworm, Wilsen." />
+  <meta property="og:title" content="Wilfried N'Soukpoe · Développeur Full Stack" />
+  <meta property="og:description" content="Développeur full stack et fondateur de Yasori. Apps mobiles, produits SaaS et outils propulsés par l'IA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nswilfried.netlify.app" />
+  <meta name="theme-color" content="#ffffff" />
 </head>
 
 <body>
+  <!-- Formulaire statique pour que Netlify Forms détecte le formulaire de contact (rendu par Vue) -->
+  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" /><input type="email" name="email" /><input type="text" name="subject" />
+    <textarea name="message"></textarea><input name="bot-field" />
+  </form>
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
 </body>

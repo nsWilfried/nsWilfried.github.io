@@ -1,174 +1,146 @@
 <template>
-
     <!-- section contact -->
-    <div id="contact" class="section  bg--500 contact">
-        <section class="text-gray-600 body-font relative">
-            <div class="container px-5 py-24 mx-auto">
-                <div class="flex flex-col text-center w-full mb-12">
-                    <h1 class="contact__title sm:text-3xl text-2xl capitalize font-bold primary-font title-font mb-4 text-gray-900">
-                        <span class="text-3xl text-red-400 pb-3 ">05.</span>
-                        Me contacter
-                    </h1>
-                    <p class="contact__description lg:w-2/3 mx-auto leading-relaxed text-base secondary-font">
-                        Envoyer moi un message dès maintenant
-                    </p>
-                </div>
-                <div class="contact__content lg:w-1/2 md:w-2/3 mx-auto">
-                    <div class="flex flex-wrap -m-2">
-                        <div class="p-2 w-1/2">
-                            <div class="relative">
-                                <label for="name" class="leading-7 text-sm text-gray-600">Nom</label>
-                                <input type="text" id="name" name="name" v-model="values.name" @blur="validate('name')"
-                                    @keypress="validate('name')"
-                                    class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-red-400 focus:bg-white focus:ring-2 focus:ring-red-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" />
+    <div id="contact" class="section contact">
+        <div class="section__inner">
+            <div class="flex flex-col text-center w-full mb-12">
+                <h1 class="contact__title text-2xl sm:text-3xl font-bold primary-font mb-4 text-gray-900">
+                    <span class="text-red-400">06.</span> Me contacter
+                </h1>
+                <p class="contact__description lg:w-2/3 mx-auto leading-relaxed secondary-font text-gray-600">
+                    Un poste, un projet, une idée d'app ou juste envie d'échanger ? Écrivez-moi, je réponds à tous les messages.
+                </p>
+            </div>
 
-                                <span class="pt-2 text-red-400">{{ errors.name }}</span>
-                            </div>
-                        </div>
-                        <div class="p-2 w-1/2">
-                            <div class="relative">
-                                <label for="email" class="leading-7 text-sm text-gray-600">Email</label>
-                                <input type="email" id="email" name="email" v-model="values.email"
-                                    @blur="validate('email')" @keypress="validate('email')"
-                                    class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-red-400 focus:bg-white focus:ring-2 focus:ring-red-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" />
-                                <span class="pt-2 text-red-400">{{ errors.email }}</span>
-                            </div>
-                        </div>
-                        <div class="p-2 w-full">
-                            <div class="relative">
-                                <label for="subject" class="leading-7 text-sm text-gray-600">Sujet</label>
-                                <input type="text" id="subject" name="subject" v-model="values.subject"
-                                    @blur="validate('subject')" @keypress="validate('subject')"
-                                    class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-red-400 focus:bg-white focus:ring-2 focus:ring-red-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out" />
-                                <span class="pt-2 text-red-400">{{ errors.subject }}</span>
-                            </div>
-                        </div>
-                        <div class="p-2 w-full">
-                            <div class="relative">
-                                <label for="message" class="leading-7 text-sm text-gray-600">Message</label>
-                                <textarea id="message" name="message" v-model="values.message"
-                                    @blur="validate('message')" @keypress="validate('message')"
-                                    class="w-full bg-gray-100 bg-opacity-50 rounded border border-gray-300 focus:border-red-400 focus:bg-white focus:ring-2 focus:ring-red-200 h-32 text-base outline-none text-gray-700 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out"></textarea>
-                                <span class="pt-2 text-red-400">{{ errors.message }}</span>
-                            </div>
-                        </div>
-                        <div class="contact__button pt-6 bg--400 w-full flex justify-center">
-                            <!-- boutton d'envoi de l'email -->
-                            <div v-if="loading==false"><Button text="Envoyer" :blank="false" class="uppercase" @click="sendMeEmail()" /></div>
-                            <div v-else><Button text="Loading ..." :blank="false" class="uppercase" @click="sendMeEmail()" /></div>
+            <form class="contact__content lg:w-2/3 mx-auto" name="contact" method="POST" data-netlify="true"
+                netlify-honeypot="bot-field" @submit.prevent="send">
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="hidden"><label>Ne pas remplir : <input name="bot-field" v-model="values['bot-field']" /></label></p>
 
-                        </div>
-                        <div class="p-2 w-full pt-8 mt-8 border-t border-gray-200 text-center">
-                            <a href="mailto:wacnsoukpoe@gmail.com" class="text-red-400">wacnsoukpoe@email.com</a>
-                            <p class="leading-normal my-5">
-                                Québec, Canada
-                            </p>
-
-                            <p class="leading-normal my-9">
-                                Designed & build by wilfried
-                            </p>
-                            <span class="inline-flex">
-                                <SocialLinks />
-                            </span>
-                        </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="name" class="contact__label">Nom</label>
+                        <input type="text" id="name" name="name" v-model.trim="values.name" required class="contact__input" />
+                    </div>
+                    <div>
+                        <label for="email" class="contact__label">Courriel</label>
+                        <input type="email" id="email" name="email" v-model.trim="values.email" required class="contact__input" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="subject" class="contact__label">Sujet</label>
+                        <input type="text" id="subject" name="subject" v-model.trim="values.subject" required class="contact__input" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="message" class="contact__label">Message</label>
+                        <textarea id="message" name="message" v-model.trim="values.message" required class="contact__input h-36 resize-none"></textarea>
                     </div>
                 </div>
+
+                <div class="pt-10 flex flex-col items-center gap-4">
+                    <button type="submit" class="fill uppercase" :disabled="status === 'sending'">
+                        {{ status === 'sending' ? 'Envoi…' : 'Envoyer' }}
+                    </button>
+                    <p v-if="status === 'sent'" class="secondary-font text-green-600 text-sm">Merci ! Votre message est bien parti, je vous réponds vite.</p>
+                    <p v-if="status === 'error'" class="secondary-font text-red-500 text-sm">
+                        L'envoi n'a pas fonctionné. Écrivez-moi directement à
+                        <a class="underline" href="mailto:wacnsoukpoe@gmail.com">wacnsoukpoe@gmail.com</a>.
+                    </p>
+                </div>
+            </form>
+
+            <div class="contact__footer secondary-font">
+                <a href="mailto:wacnsoukpoe@gmail.com" class="text-red-400 text-lg">wacnsoukpoe@gmail.com</a>
+                <p>Granby, Québec, Canada</p>
+                <span class="inline-flex"><SocialLinks /></span>
+                <p class="contact__credit">Designed &amp; built by Wilfried · {{ year }}</p>
             </div>
-        </section>
+        </div>
     </div>
 </template>
 <script>
-// components
-import Button from "./Button.vue";
 import SocialLinks from "./SocialLinks.vue";
 
-import { object, string } from "yup";
+const empty = () => ({ name: "", email: "", subject: "", message: "", "bot-field": "" });
+
 export default {
-    components: { Button, SocialLinks },
+    components: { SocialLinks },
     data() {
-        const contactSchema = object().shape({
-            email: string().required("Email requis").email("Entrez un email valide"),
-            name: string().required("Nom requis"),
-            subject: string().required("Sujet requis"),
-            message: string().required("Message requis"),
-        });
-        return {
-            values: {
-                name: "",
-                email: "",
-                subject: "",
-                message: "",
-            },
-            loading: false, 
-            errors: {
-                name: "",
-                email: "",
-                subject: "",
-                message: "",
-            },
-            contactSchema,
-        };
+        return { values: empty(), status: "idle", year: new Date().getFullYear() };
     },
-
     methods: {
-        validate(field) {
-            this.contactSchema
-                .validateAt(field, this.values)
-                .then(() => {
-                    this.errors[field] = "";
-                })
-                .catch((err) => {
-                    this.errors[field] = err.message;
+        async send() {
+            this.status = "sending";
+            try {
+                const body = new URLSearchParams({ "form-name": "contact", ...this.values }).toString();
+                const res = await fetch("/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body,
                 });
-        },
-        sendMeEmail() {
-            this.loading = true
-            this.contactSchema
-                .validate(this.values, { abortEarly: false })
-                .then((res) => {
-                    this.errors = {};
-
-                    this.axios.post(`${import.meta.env.VITE_BACK_MAIL}/contact`, {
-                        // from: {
-                            email: this.values.email,
-                            fullname: this.values.name, 
-                        // },
-                        // to: {
-                        //     email: "wacnsoukpoe@gmail.com", 
-                        //     name: "Wilfried N'SOUKPOE"
-                        // }, 
-                        subject: this.values.subject, 
-                        message: this.values.message
-                    }, {
-                        headers: {
-                            "authorization": "Bearer " + import.meta.env.VITE_MAILTRAP_KEY
-                        }
-                    }).then(res => {
-                        // console.log("tout marche bien")
-                        this.$swal( "Succès", "Message envoyé", "success",).then(() => {
-                            this.loading = false
-                            this.values = {}
-                        })
-                    }, err => {
-                        // console.log("bon il y'a une erreur", err)
-                        this.$swal("Erreur", "Erreur lors de l'envoi du message", "error")
-                    })
-                })
-                .catch((err) => {
-                    err.inner.forEach((error) => {
-                        this.errors[error.path] = error.message;
-                    });
-                });
+                if (!res.ok) throw new Error(res.status);
+                this.status = "sent";
+                this.values = empty();
+            } catch (e) {
+                this.status = "error";
+            }
         },
     },
 };
 </script>
 <style lang="scss">
+@import "../assets/scss/variables";
+
 .contact {
-    
-    z-index:1 ;
-    &__button {
-        z-index: 1;
+    background: #fafafa;
+
+    &__label {
+        display: block;
+        font-size: 14px;
+        color: #4b5563;
+        line-height: 2;
+    }
+
+    &__input {
+        width: 100%;
+        background: white;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        padding: 8px 12px;
+        font-size: 16px;
+        color: #374151;
+        outline: none;
+        transition: border-color .2s, box-shadow .2s;
+
+        &:focus {
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba(236, 112, 99, .2);
+        }
+    }
+
+    button.fill {
+        color: white;
+        background: transparent;
+
+        &:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+    }
+
+    &__footer {
+        margin-top: 72px;
+        padding-top: 40px;
+        border-top: 1px solid #e5e7eb;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        color: #5D6D7E;
+    }
+
+    &__credit {
+        font-size: 13px;
+        color: #9ca3af;
     }
 }
 </style>

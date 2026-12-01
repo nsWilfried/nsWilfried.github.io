@@ -1,36 +1,24 @@
-<h1 align="center" id="title">Portfolio</h1>
+<h1 align="center">Portfolio</h1>
 
-<p align="center"><img src="" alt="project-image"></p>
+<p align="center">Mon portfolio personnel : <a href="https://nswilfried.netlify.app">nswilfried.netlify.app</a></p>
 
-<p id="description">Il s'agit de mon portfolio personnel.</p>
+## Contenu
+- About, compétences (cartes Swiper)
+- Yasori, mon studio, et ses produits : Mot, Noteworm, Wilsen, plus TheNode
+- Expérience (Groupe Maskatel, Kwiko, Hubelia, freelance), projets, formation
+- Formulaire de contact via Netlify Forms
 
-<h2>🚀 Demo</h2>
+## Stack
+Vue 3, Vite, Tailwind CSS, Sass, GSAP, tsParticles, Swiper.
 
-[https://nswilfried.netlify.app/](https://nswilfried.netlify.app)
+## Développer
+```sh
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # sortie dans dist/
+```
 
-<h2>Project Screenshots:</h2>
+Netlify construit le site à chaque push (voir `netlify.toml`). Le CV est dans `public/Wilfried_Nsoukpoe_CV.pdf`.
 
-
-
-  
-  
-<h2>🧐 Features</h2>
-
-Here're some of the project's best features:
-
-*   Liste des compétences
-*   Liste des projets
-*   Envoi de mails
-
-  
-  
-<h2>💻 Built with</h2>
-
-Technologies used in the project:
-
-*   VueJs
-*   PocketBase
-
-<h2>🛡️ License:</h2>
-
-This project is licensed under the MIT
+## Licence
+MIT

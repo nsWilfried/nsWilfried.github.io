@@ -1,135 +1,121 @@
 <template>
-    <!-- navbar -->
-    <div class="w-full  h-auto flex bg--400 justify-center  p-5 bg--200">
+    <div class="nav-wrap" :class="{ 'is-scrolled': scrolled }">
+        <!-- navbar desktop -->
+        <nav class="navbar">
+            <div class="navbar__content">
+                <div class="navbar__logo"><Logo /></div>
 
-        <!-- navbar -->
-        <nav class="navbar lg:w-full bg-">
-            <div class="navbar__content  bg--200  bg--200 mx-auto">
+                <ul class="navbar__links">
+                    <li v-for="(item, index) in navLinks" :key="index">
+                        <a :href="item.link" class="secondary-font">
+                            <span class="text-red-400">0{{ index + 1 }}</span>.{{ item.name }}
+                        </a>
+                    </li>
+                </ul>
 
-                <!-- navbar logo -->
-                <Logo />
-
-                <!-- navbar links -->
-                <div class="bg--300 h-full  navbar__links lg:flex justify-end items-center w-full  md:w-auto bg--200">
-                    <ul
-                        class="flex flex-col  mt-4  rounded-lg  md:flex-row md:space-x-10 md:mt-0 md:text-sm md:font-medium md:border-0">
-                        <li :data-index="index" v-for="(item, index) in navLinks" :key="index">
-                            <a :href="item.link" class=" text-gray- secondary-font "
-                                style="font-size: 16px;color:#2C3E50; "><span
-                                    class="text-red-400">0{{index+1}}</span>.{{item.name}}</a>
-                        </li>
-                    </ul>
-                </div>
-
-
-                <!-- download resume -->
-
-                <div class="navbar__resume  bg--300">
-                    <Button :blank="true" text="Mon CV" class="uppercase" link="./Wilfried_Web_Developer.pdf" />
+                <div class="navbar__resume">
+                    <Button :blank="true" text="Mon CV" class="uppercase" :link="cv" />
                 </div>
             </div>
         </nav>
 
         <!-- navbar mobile -->
-        <nav class="navbar__mobile w-full bg--400 ">
-            <div class="bg--400 w-full">
-                <!-- navbar logo -->
-
-                <div class="bg--400">
-                    <routerLink to="/" class="flex items-center bg--200 navbar__logo">
-                        <span style="color: #2C3E50;" class="text- text-5xl font-bold special-font"> <span
-                                class=" text-red-400 underline">Wil</span>fried</span>
-                    </routerLink>
-                </div>
-
-
-                <!-- burger menu  -->
-                <Slide right>
-                    <a v-for="(link, index) in navLinks" :key="index" class="font-medium" :href="link.link">
-                        <span> <span class="text-red-400 ">0{{index+1}}.</span> {{link.name}}</span>
-                    </a>
-                    <div class="navbar__resume  bg--300">
-                        <Button text="Mon CV" :blank="true" class="uppercase border-white"
-                            link="./Wilfried_Web_Developer.pdf" />
-                    </div>
-                </Slide>
-            </div>
+        <nav class="navbar__mobile">
+            <div class="navbar__logo"><Logo /></div>
+            <button class="burger" :class="{ open }" @click="open = !open" aria-label="Menu" :aria-expanded="open">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
-
+        <transition name="fade">
+            <div v-if="open" class="mobile-menu" @click="open = false">
+                <a v-for="(link, index) in navLinks" :key="index" :href="link.link">
+                    <span class="text-red-400">0{{ index + 1 }}.</span> {{ link.name }}
+                </a>
+                <Button text="Mon CV" :blank="true" class="uppercase" :link="cv" />
+            </div>
+        </transition>
     </div>
 </template>
 <script>
 import Button from "./Button.vue"
-import { Slide } from 'vue3-burger-menu'
-import gsap from "gsap"
 import Logo from "./Logo.vue"
+
 export default {
-    components: { Button, Slide, Logo },
+    components: { Button, Logo },
     data() {
         return {
+            open: false,
+            scrolled: false,
+            cv: "/Wilfried_Nsoukpoe_CV.pdf",
             navLinks: [
-                // {
-                //     name: "Accueil",
-                //     link: "#acceuil"
-                // },
-                {
-                    name: "About",
-                    link: "#about"
-                },
-                {
-                    name: "Expérience",
-                    link: "#experience"
-                },
-                {
-                    name: "Education",
-                    link: "#education"
-                },
-                {
-                    name: "Projets",
-                    link: "#projects"
-                },
-                {
-                    name: "Contact",
-                    link: "#contact"
-                }
-
-            ]
+                { name: "About", link: "#about" },
+                { name: "Yasori", link: "#yasori" },
+                { name: "Expérience", link: "#experience" },
+                { name: "Projets", link: "#projects" },
+                { name: "Education", link: "#education" },
+                { name: "Contact", link: "#contact" },
+            ],
         }
     },
-    methods: {
-
-    },
     mounted() {
-        // const timeline = new gsap.timeline()
-
-    }
-
+        this.onScroll = () => { this.scrolled = window.scrollY > 10 }
+        window.addEventListener("scroll", this.onScroll, { passive: true })
+    },
+    unmounted() {
+        window.removeEventListener("scroll", this.onScroll)
+    },
 }
 </script>
-<style lang="scss" >
-@import "../assets/scss/mixins/titlebar";
+<style lang="scss">
+@import "../assets/scss/variables";
 
-.bm-menu {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: rgba(255, 255, 255, .8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, box-shadow .2s;
+
+    &.is-scrolled {
+        border-bottom-color: #eef0f2;
+        box-shadow: 0 6px 24px -18px rgba(44, 62, 80, .4);
+    }
 }
 
 .navbar {
-    z-index: 123;
+    display: flex;
+    justify-content: center;
+    padding: 18px 0;
 
     &__content {
-        width: 90%;
-
-        display: grid;
-        grid-template-columns: 1fr 4fr 1fr;
+        width: min(1200px, 90%);
+        display: flex;
+        align-items: center;
+        gap: 32px;
     }
 
-    &__resume {
-        // @include center;
+    &__links {
         display: flex;
-        justify-content: flex-end;
-        // align-items: flex-end;
+        gap: 32px;
+        margin-left: auto;
+
+        a {
+            font-size: 15px;
+            color: #2C3E50;
+            transition: color .2s;
+
+            &:hover {
+                color: $primary-color;
+            }
+        }
+    }
+
+    &__resume .fill {
+        font-size: 15px;
+        padding: 9px 22px;
     }
 
     &__mobile {
@@ -137,30 +123,69 @@ export default {
     }
 }
 
-.bm-burger-button {
-    position: relative !important;
-    width: 36px !important;
-    height: 30px !important;
-    left: 80% !important;
-    //   right: 40px;
-    top: 10px !important;
+.burger {
+    width: 32px;
+    height: 24px;
+    position: relative;
     cursor: pointer;
-}
 
-@media only screen and (min-width: 150px) and (max-width: 1080px) {
-    .navbar__mobile {
-        display: flex;
+    span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #2C3E50;
+        transition: transform .25s, opacity .25s, top .25s;
 
-        >div {
-            // width: 90%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            // background-color: blue;
-        }
+        &:nth-child(1) { top: 2px; }
+        &:nth-child(2) { top: 11px; }
+        &:nth-child(3) { top: 20px; }
     }
 
+    &.open span {
+        &:nth-child(1) { top: 11px; transform: rotate(45deg); }
+        &:nth-child(2) { opacity: 0; }
+        &:nth-child(3) { top: 11px; transform: rotate(-45deg); }
+    }
+}
+
+.mobile-menu {
+    position: fixed;
+    inset: 64px 0 0 0;
+    background: #2C3E50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    z-index: 49;
+
+    a {
+        color: white;
+        font-family: $secondary-font;
+        font-size: 20px;
+    }
+
+    .fill {
+        border-color: white;
+    }
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity .2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+@media (max-width: 1080px) {
     .navbar {
         display: none;
+    }
+
+    .navbar__mobile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 90%;
+        margin: 0 auto;
+        height: 64px;
     }
 }
 </style>

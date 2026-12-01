@@ -1,57 +1,51 @@
-<template >
-    <!-- section education -->
+<template>
     <div id="education" class="section">
-        <div class="education">
-            <!-- experience title -->
-            <div class="h-auto w-full bg-green-">
-                <h1 class="section__title  education__title primary-font font-bold" >03.<span class="text-white"
-                        style=" color: #2C3E50;"> Education</span> </h1>
-            </div>
+        <div class="section__inner education">
+            <h1 class="section__title education__title">05.<span> Education</span></h1>
 
-            <!-- content -->
-            <section class="text-gray-600 body-font overflow-hidden">
-                <div class="container px-5 lg:py-24 mx-auto">
-                    <div class="-my-8 divide-y-2 divide-gray-100">
-                        <div class="school py-8 flex flex-wrap md:flex-nowrap">
-                            <div class="md:w-64 md:mb-0 mb-6 education__filiere flex-shrink-0 flex flex-col flex-wrap">
-                                <span class="font-medium   text-gray-700 ">DEC en Techniques de l'informatique</span>
-                                <span class="mt-1 text-gray-500 text-sm secondary-font pt-3">Janvier 2023</span>
-                            </div>
-                            <div class="md:flex-grow">
-                                <a href="https://cegepgranby.ca/"
-                                    class="text-2xl font-medium underline title-font mb-2 text-red-400 ">@Cégep de Granby</a>
-                                <!-- <p class="leading-relaxed secondary-font pt-5">Délégué de ma promotion  à l'université,
-                                     j'ai notamment développé un grand esprit de communication ,  de travail d'équipe et de résolutions de problèmes d'une part techniques et d'autre part sociaux.  </p> -->
-                            </div>
-                        </div>
-
+            <div class="divide-y divide-gray-100">
+                <div v-for="(s, i) in schools" :key="i" class="school job">
+                    <div class="job__meta">
+                        <span class="job__role">{{ s.diploma }}</span>
+                        <span class="job__date secondary-font">{{ s.date }}</span>
+                    </div>
+                    <div>
+                        <a :href="s.link" target="_blank" rel="noopener" class="job__company">@{{ s.name }}</a>
+                        <p class="secondary-font school__text">{{ s.text }}</p>
                     </div>
                 </div>
-            </section>
+            </div>
         </div>
     </div>
 </template>
 <script>
 export default {
-
+    data() {
+        return {
+            schools: [
+                {
+                    diploma: "DEC en Techniques de l'informatique",
+                    date: "En cours",
+                    name: "Cégep de Granby",
+                    link: "https://cegepgranby.ca/",
+                    text: "Diplôme d'études collégiales en informatique, en parallèle de mon travail de développeur.",
+                },
+                {
+                    diploma: "Études universitaires en informatique",
+                    date: "",
+                    name: "UCAO",
+                    link: "https://ucao.org",
+                    text: "Délégué de ma promotion. Premiers projets professionnels réalisés en parallèle des cours.",
+                },
+            ],
+        }
+    },
 }
 </script>
 <style lang="scss">
-@import "../assets/scss/variables";
-
-.education {
-    width: $section-width;
-    background-color: white;
-    z-index: 1;
-}
-
-@media only screen and (min-width: 320px) and (max-width: 1000px){
- .education {
-    width: $secondary-width;
-    padding-top: $vertical-space-mobile;
-    &__filiere {
-        width: 100%;
-    }
- }
+.school__text {
+    color: #5D6D7E;
+    line-height: 1.7;
+    font-size: 15px;
 }
 </style>
